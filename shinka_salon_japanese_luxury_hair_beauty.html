@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHINKA しんか | Japanese Luxury Hair & Beauty Salon</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif Elegan) & Plus Jakarta Sans (Sans-serif Bersih) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        marble: '#F9F9FB',
+                        stoneLight: '#E5E7EB',
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            bright: '#D4AF37',
+                            dark: '#A8843E',
+                            soft: '#F5EFE2'
+                        },
+                        charcoal: {
+                            DEFAULT: '#1F2937',
+                            muted: '#4B5563',
+                            light: '#6B7280'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'luxury': '0 10px 40px -10px rgba(31, 41, 55, 0.06)',
+                        'gold-glow': '0 8px 25px -5px rgba(197, 160, 89, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Scrollbar & Efek Halus Minimalis */
+        body {
+            background-color: #F9F9FB;
+            color: #1F2937;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-serif-display {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Animasi Pulse Lembut untuk Floating WhatsApp */
+        @keyframes soft-pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.6);
+            }
+            70% {
+                box-shadow: 0 0 0 14px rgba(197, 160, 89, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(197, 160, 89, 0);
+            }
+        }
+
+        .animate-gold-pulse {
+            animation: soft-pulse 2.5s infinite;
+        }
+
+        /* Pola Garis Geometris Jepang Halus */
+        .jp-subtle-pattern {
+            background-image: radial-gradient(#C5A059 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.12;
+        }
+
+        /* Transisi Tab & Kartu */
+        .service-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: #C5A059;
+            box-shadow: 0 15px 35px -10px rgba(197, 160, 89, 0.18);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-soft selection:text-charcoal">
+
+    <!-- =====================================================================
+         1. STICKY & RESPONSIVE NAVBAR
+    ====================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-marble/90 backdrop-blur-md border-b border-stoneLight/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-full border border-gold/60 bg-white flex items-center justify-center shadow-sm group-hover:border-gold transition-colors">
+                        <span class="font-serif-display text-gold text-xl font-semibold">進</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-serif-display text-2xl sm:text-[26px] font-semibold tracking-[0.18em] text-charcoal">SHINKA Rahmat</span>
+                            <span class="text-xs sm:text-sm font-medium tracking-widest text-gold">しんか</span>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-charcoal-light -mt-1">Beauty & Hair Sanctuary</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#beranda" class="text-sm font-medium text-charcoal hover:text-gold transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-sm font-medium text-charcoal hover:text-gold transition-colors">Tentang</a>
+                    <a href="#layanan" class="text-sm font-medium text-charcoal hover:text-gold transition-colors">Layanan</a>
+                    <a href="#galeri" class="text-sm font-medium text-charcoal hover:text-gold transition-colors">Galeri</a>
+                    <a href="#testimoni" class="text-sm font-medium text-charcoal hover:text-gold transition-colors">Testimoni</a>
+                    <a href="#lokasi" class="text-sm font-medium text-charcoal hover:text-gold transition-colors">Lokasi</a>
+                </nav>
+
+                <!-- Right CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openWhatsAppGeneral()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold hover:bg-gold-dark text-white text-sm font-medium tracking-wide shadow-gold-glow transition-all duration-300 cursor-pointer">
+                        <span>Reservasi Besok</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- Hamburger Button Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl border border-stoneLight bg-white text-charcoal hover:border-gold hover:text-gold transition-colors focus:outline-none">
+                        <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5"></i>
+                        <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-stoneLight shadow-xl">
+            <div class="px-4 pt-3 pb-6 space-y-1">
+                <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-gold-soft/60 hover:text-gold transition-colors">Beranda</a>
+                <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-gold-soft/60 hover:text-gold transition-colors">Tentang Kami</a>
+                <a href="#layanan" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-gold-soft/60 hover:text-gold transition-colors">Layanan & Harga</a>
+                <a href="#galeri" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-gold-soft/60 hover:text-gold transition-colors">Galeri</a>
+                <a href="#testimoni" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-gold-soft/60 hover:text-gold transition-colors">Testimoni</a>
+                <a href="#lokasi" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-gold-soft/60 hover:text-gold transition-colors">Lokasi & Kontak</a>
+                <div class="pt-3 px-2">
+                    <button onclick="openWhatsAppGeneral()" class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gold hover:bg-gold-dark text-white text-sm font-semibold shadow-gold-glow transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Reservasi via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION
+    ====================================================================== -->
+    <section id="beranda" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden">
+        <!-- Latar Belakang Pola Halus Jepang -->
+        <div class="absolute inset-0 jp-subtle-pattern pointer-events-none"></div>
+        <div class="absolute top-20 right-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Kolom Kiri: Headline & CTA -->
+                <div class="lg:col-span-6 space-y-6 sm:space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-gold/40 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-gold-bright"></span>
+                        <span class="text-xs font-medium uppercase tracking-[0.2em] text-charcoal-muted">Japanese Aesthetic Hair & Beauty</span>
+                    </div>
+
+                    <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-[62px] font-semibold text-charcoal leading-[1.12] tracking-tight">
+                        Evolusi Keindahan dalam <span class="italic font-normal text-gold">Sentuhan Minimalis</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-charcoal-muted leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
+                        Temukan harmoni ketenangan khas Jepang dan presisi teknik penataan rambut modern. Di <strong class="font-semibold text-charcoal">SHINKA しんか</strong>, setiap helai rambut dan detail perawatan dirancang khusus untuk memancarkan pesona alami Anda.
+                    </p>
+
+                    <!-- Tombol CTA Utama & Sekunder -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openWhatsAppGeneral()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gold hover:bg-gold-dark text-white text-sm sm:text-base font-medium tracking-wide shadow-gold-glow transition-all duration-300 cursor-pointer">
+                            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                            <span>Reservasi via WhatsApp</span>
+                        </button>
+                        <a href="#layanan" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white hover:bg-gold-soft/50 text-charcoal border border-stoneLight hover:border-gold text-sm sm:text-base font-medium transition-all duration-300">
+                            <span>Jelajahi Layanan</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-gold"></i>
+                        </a>
+                    </div>
+
+                    <!-- Highlight Keunggulan Singkat -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stoneLight/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif-display text-2xl sm:text-3xl font-semibold text-charcoal">4.9<span class="text-gold-bright text-xl">★</span></p>
+                            <p class="text-xs text-charcoal-light mt-0.5">Ulasan Pelanggan</p>
+                        </div>
+                        <div>
+                            <p class="font-serif-display text-2xl sm:text-3xl font-semibold text-charcoal">100%</p>
+                            <p class="text-xs text-charcoal-light mt-0.5">Produk Premium Jepang</p>
+                        </div>
+                        <div>
+                            <p class="font-serif-display text-2xl sm:text-3xl font-semibold text-charcoal">Privat</p>
+                            <p class="text-xs text-charcoal-light mt-0.5">Suasana Zen & Tenang</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Visual Interior Salon Minimalis Mewah -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden border border-stoneLight bg-white p-2.5 sm:p-3.5 shadow-luxury">
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/4.5] sm:aspect-[4/4.2]">
+                            <img 
+                                src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85" 
+                                alt="Interior SHINKA Salon Minimalis Modern dengan Pencahayaan Champagne Gold" 
+                                class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
+                                onerror="this.src='https://placehold.co/800x900/F9F9FB/C5A059?text=SHINKA+Salon+Interior'"
+                            >
+                            <!-- Overlay Gradient Hangat Halus -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent"></div>
+                            
+                            <!-- Badge Kaligrafi Jepang di dalam Gambar -->
+                            <div class="absolute top-5 right-5 bg-white/90 backdrop-blur-md border border-gold/40 px-4 py-3 rounded-2xl text-center shadow-sm">
+                                <span class="block font-serif-display text-2xl text-gold font-semibold leading-none">進化</span>
+                                <span class="block text-[10px] tracking-[0.2em] uppercase text-charcoal mt-1">Shinka</span>
+                            </div>
+
+                            <!-- Kartu Mengambang Bawah -->
+                            <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-white/95 backdrop-blur-md border border-stoneLight p-4 rounded-2xl shadow-lg max-w-xs">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-gold-soft flex items-center justify-center text-gold shrink-0">
+                                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-semibold text-charcoal">Omotenashi Hospitality</p>
+                                        <p class="text-[11px] text-charcoal-muted leading-snug mt-0.5">Pelayanan personal penuh ketulusan & konsultasi mendalam.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. TENTANG KAMI (ABOUT US - FILOSOFI SHINKA 進化)
+    ====================================================================== -->
+    <section id="tentang" class="py-20 sm:py-28 bg-white border-y border-stoneLight/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Kolase Visual Estetik Jepang -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <div class="rounded-2xl overflow-hidden border border-stoneLight shadow-sm aspect-[3/4]">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" 
+                                    alt="Teknik Potong Rambut Presisi Jepang" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/600x800/F9F9FB/C5A059?text=Japanese+Precision'"
+                                >
+                            </div>
+                            <div class="p-5 rounded-2xl bg-marble border border-gold/30 text-center">
+                                <span class="font-serif-display text-3xl text-gold italic">Omotenashi</span>
+                                <p class="text-xs text-charcoal-muted mt-1">Keramahtamahan Tulus Khas Jepang</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-6 sm:pt-10">
+                            <div class="p-5 rounded-2xl bg-gold-soft/50 border border-gold/30">
+                                <i data-lucide="leaf" class="w-6 h-6 text-gold mb-2"></i>
+                                <p class="text-xs font-semibold text-charcoal">Scalp-Friendly Formula</p>
+                                <p class="text-[11px] text-charcoal-muted mt-1 leading-relaxed">Produk botani lembut yang menutrisi kesehatan akar rambut.</p>
+                            </div>
+                            <div class="rounded-2xl overflow-hidden border border-stoneLight shadow-sm aspect-[3/4]">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=800&q=80" 
+                                    alt="Suasana Head Spa dan Perawatan Rambut SHINKA" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/600x800/F9F9FB/C5A059?text=Zen+Sanctuary'"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Narasi Filosofi -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-[0.22em]">
+                        <span class="w-8 h-[1px] bg-gold"></span>
+                        <span>Filosofi Kami • 進化 (Shinka)</span>
+                    </div>
+
+                    <h2 class="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal leading-tight">
+                        Pembaruan Kecantikan yang Menenangkan Jiwa & Raga
+                    </h2>
+
+                    <p class="text-charcoal-muted text-base leading-relaxed">
+                        Dalam bahasa Jepang, <strong class="text-charcoal font-semibold">Shinka (進化)</strong> bermakna <em>evolusi dan pembaruan yang berkesinambungan</em>. Kami percaya bahwa merawat kecantikan bukan sekadar mengubah penampilan luar, melainkan sebuah ritual ketenangan untuk menyegarkan kembali energi Anda.
+                    </p>
+
+                    <p class="text-charcoal-muted text-base leading-relaxed">
+                        Mengusung estetika minimalis modern Jepang dengan dominasi nuansa putih marmer bersih dan pencahayaan hangat <em>champagne gold</em>, SHINKA Salon menghadirkan pengalaman perawatan rambut dan kecantikan berstandar tinggi. Setiap stylist kami terlatih dalam teknik pemotongan presisi (<em>Japanese dry & wet precision cut</em>) serta perawatan kulit kepala berbasis bahan alami premium.
+                    </p>
+
+                    <!-- 3 Pilar Keunggulan -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-4">
+                        <div class="p-4 rounded-2xl bg-marble border border-stoneLight">
+                            <div class="w-9 h-9 rounded-xl bg-white border border-gold/40 flex items-center justify-center text-gold mb-3">
+                                <i data-lucide="scissors" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="font-semibold text-sm text-charcoal">Presisi Teknik Jepang</h3>
+                            <p class="text-xs text-charcoal-muted mt-1.5 leading-relaxed">Disesuaikan dengan struktur wajah dan tekstur alami rambut Anda.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-marble border border-stoneLight">
+                            <div class="w-9 h-9 rounded-xl bg-white border border-gold/40 flex items-center justify-center text-gold mb-3">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="font-semibold text-sm text-charcoal">Produk Ramah Kulit Kepala</h3>
+                            <p class="text-xs text-charcoal-muted mt-1.5 leading-relaxed">Formula bebas bahan keras dari merek perawatan rambut ternama Jepang.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-marble border border-stoneLight">
+                            <div class="w-9 h-9 rounded-xl bg-white border border-gold/40 flex items-center justify-center text-gold mb-3">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="font-semibold text-sm text-charcoal">Ruang Privat & Higienis</h3>
+                            <p class="text-xs text-charcoal-muted mt-1.5 leading-relaxed">Atmosfer bersih, aromaterapi menenangkan, dan sterilisasi alat ketat.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. DAFTAR LAYANAN & ESTIMASI HARGA (INTERACTIVE CATEGORY FILTER)
+    ====================================================================== -->
+    <section id="layanan" class="py-20 sm:py-28 bg-marble relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto space-y-4">
+                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Menu Perawatan • サービス</span>
+                <h2 class="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal">
+                    Layanan & Estimasi Harga
+                </h2>
+                <p class="text-sm sm:text-base text-charcoal-muted leading-relaxed">
+                    Pilih perawatan yang sesuai dengan kebutuhan Anda. Setiap layanan mencakup konsultasi personal dan minuman teh herbal Jepang hangat.
+                </p>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div id="service-tabs" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-10 mb-12">
+                <button data-category="all" class="tab-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 bg-charcoal text-white shadow-sm cursor-pointer">
+                    Semua Layanan
+                </button>
+                <button data-category="haircut" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 bg-white text-charcoal border border-stoneLight hover:border-gold cursor-pointer">
+                    Haircut & Styling
+                </button>
+                <button data-category="coloring" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 bg-white text-charcoal border border-stoneLight hover:border-gold cursor-pointer">
+                    Hair Coloring
+                </button>
+                <button data-category="treatment" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 bg-white text-charcoal border border-stoneLight hover:border-gold cursor-pointer">
+                    Hair Treatment / Keratin
+                </button>
+                <button data-category="nailbeauty" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 bg-white text-charcoal border border-stoneLight hover:border-gold cursor-pointer">
+                    Nail & Beauty Care
+                </button>
+            </div>
+
+            <!-- Services Grid Container (Di-render via JavaScript agar dinamis & bersih) -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Kartu layanan akan diisi otomatis oleh JS -->
+            </div>
+
+            <!-- Catatan Estimasi Harga -->
+            <div class="mt-10 text-center">
+                <p class="text-xs text-charcoal-light">
+                    * Harga di atas merupakan estimasi awal dan dapat menyesuaikan panjang serta ketebalan rambut setelah konsultasi gratis dengan stylist kami.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. GALERI & PORTOFOLIO (BENTO GRID + LIGHTBOX MODAL)
+    ====================================================================== -->
+    <section id="galeri" class="py-20 sm:py-28 bg-white border-y border-stoneLight/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header Section -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="space-y-3 max-w-xl">
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Portofolio & Suasana • ギャラリー</span>
+                    <h2 class="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal">
+                        Karya Tata Rambut & Ruang Estetika
+                    </h2>
+                </div>
+                <p class="text-sm text-charcoal-muted max-w-md">
+                    Klik pada foto untuk melihat detail hasil pewarnaan rambut lembut, potongan presisi, dan sudut nyaman interior SHINKA Salon.
+                </p>
+            </div>
+
+            <!-- Asymmetrical Bento Photo Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 auto-rows-[240px]">
+                
+                <!-- Item 1 (Besar 2x2) -->
+                <div onclick="openLightbox(0)" class="gallery-item group relative sm:col-span-2 sm:row-span-2 rounded-3xl overflow-hidden border border-stoneLight cursor-pointer">
+                    <img 
+                        src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1000&q=85" 
+                        alt="Silky Ash Brown Balayage & Japanese Layering" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        onerror="this.src='https://placehold.co/800x800/F9F9FB/C5A059?text=Silky+Ash+Balayage'"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/10 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between text-white">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-widest text-gold-bright font-medium">Signature Coloring</span>
+                            <h3 class="font-serif-display text-2xl font-medium mt-0.5">Silky Milk Tea Ash & Soft Layer</h3>
+                        </div>
+                        <span class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:bg-gold transition-colors">
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-white"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div onclick="openLightbox(1)" class="gallery-item group relative rounded-3xl overflow-hidden border border-stoneLight cursor-pointer">
+                    <img 
+                        src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=700&q=80" 
+                        alt="Minimalist Japanese Salon Styling Station" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        onerror="this.src='https://placehold.co/600x600/F9F9FB/C5A059?text=Styling+Station'"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-[10px] uppercase tracking-widest text-gold-bright">Interior</span>
+                        <p class="font-serif-display text-lg leading-tight">Minimalist Marble Mirror Lounge</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div onclick="openLightbox(2)" class="gallery-item group relative rounded-3xl overflow-hidden border border-stoneLight cursor-pointer">
+                    <img 
+                        src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=700&q=80" 
+                        alt="Japanese Glossy Keratin Smooth Hair" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        onerror="this.src='https://placehold.co/600x600/F9F9FB/C5A059?text=Tokio+Inkarami+Treatment'"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white">
+                        <span class="text-[10px] uppercase tracking-widest text-gold-bright">Treatment</span>
+                        <p class="font-serif-display text-lg leading-tight">Japanese Glass Hair Keratin</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 (Lebar 2 kolom) -->
+                <div onclick="openLightbox(3)" class="gallery-item group relative sm:col-span-2 rounded-3xl overflow-hidden border border-stoneLight cursor-pointer">
+                    <img 
+                        src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80" 
+                        alt="Japanese Gel Nail Art Minimalist Nude Gold" 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        onerror="this.src='https://placehold.co/800x500/F9F9FB/C5A059?text=Japanese+Nail+Art'"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between text-white">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-gold-bright">Nail & Beauty Care</span>
+                            <p class="font-serif-display text-xl">Japanese Nude & Champagne Foil Nail Art</p>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center group-hover:bg-gold transition-colors">
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-white"></i>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. TESTIMONI PELANGGAN (GOOGLE REVIEWS ADAPTATION)
+    ====================================================================== -->
+    <section id="testimoni" class="py-20 sm:py-28 bg-marble">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header Section + Google Rating Badge -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-14">
+                <div class="text-center md:text-left space-y-3">
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Ulasan Pelanggan • お客様の声</span>
+                    <h2 class="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal">
+                        Cerita Kepuasan Tamu Kami
+                    </h2>
+                </div>
+
+                <!-- Badge Google Reviews -->
+                <div class="flex items-center gap-4 px-6 py-4 rounded-2xl bg-white border border-stoneLight shadow-luxury">
+                    <div class="w-11 h-11 rounded-full bg-gold-soft flex items-center justify-center font-serif-display text-2xl font-bold text-gold">
+                        G
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-lg text-charcoal">4.9</span>
+                            <div class="flex text-gold-bright">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-charcoal-muted">Berdasarkan ulasan terverifikasi di Google Maps</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Testimoni -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Review 1 -->
+                <div class="p-7 rounded-3xl bg-white border border-stoneLight shadow-luxury flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-gold-bright gap-1">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-marble text-charcoal-muted border border-stoneLight">Google Review</span>
+                        </div>
+                        <p class="text-sm text-charcoal-muted leading-relaxed italic">
+                            "Begitu masuk langsung terasa suasana salon Jepang yang tenang, bersih, dan wangi aromaterapi lembut. Konsultasi potong rambutnya detail banget, hasilnya rapi dan gampang diatur sendiri di rumah!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 pt-6 mt-6 border-t border-stoneLight/70">
+                        <div class="w-10 h-10 rounded-full bg-gold-soft border border-gold/40 flex items-center justify-center font-serif-display font-semibold text-gold">
+                            CN
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-charcoal">Clarissa Natania</p>
+                            <p class="text-xs text-gold">Japanese Signature Haircut & Blow</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="p-7 rounded-3xl bg-white border border-stoneLight shadow-luxury flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-gold-bright gap-1">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-marble text-charcoal-muted border border-stoneLight">Google Review</span>
+                        </div>
+                        <p class="text-sm text-charcoal-muted leading-relaxed italic">
+                            "Ambil paket Japanese Keratin & Head Spa di SHINKA benar-benar worth it. Pijatan kepala saat keramas bikin rileks sampai ketiduran, dan rambutku yang tadinya mengembang jadi halus berkilau tanpa lepek."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 pt-6 mt-6 border-t border-stoneLight/70">
+                        <div class="w-10 h-10 rounded-full bg-gold-soft border border-gold/40 flex items-center justify-center font-serif-display font-semibold text-gold">
+                            AM
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-charcoal">Ayu Maharani</p>
+                            <p class="text-xs text-gold">Japanese Silk Keratin Treatment</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="p-7 rounded-3xl bg-white border border-stoneLight shadow-luxury flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-gold-bright gap-1">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-[11px] font-medium px-3 py-1 rounded-full bg-marble text-charcoal-muted border border-stoneLight">Google Review</span>
+                        </div>
+                        <p class="text-sm text-charcoal-muted leading-relaxed italic">
+                            "Suka banget sama hasil Ash Brown Coloring di sini! Warnanya keluar elegan dan kulit kepala sama sekali nggak perih karena pakai produk Jepang yang lembut. Pelayanannya ramah dan sangat profesional."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3.5 pt-6 mt-6 border-t border-stoneLight/70">
+                        <div class="w-10 h-10 rounded-full bg-gold-soft border border-gold/40 flex items-center justify-center font-serif-display font-semibold text-gold">
+                            KW
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-charcoal">Keiko Wijaya</p>
+                            <p class="text-xs text-gold">Illumina Gloss Hair Coloring</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. LOKASI, JAM OPERASIONAL & FORM RESERVASI CEPAT WHATSAPP
+    ====================================================================== -->
+    <section id="lokasi" class="py-20 sm:py-28 bg-white border-t border-stoneLight/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <!-- Kolom Kiri: Info Lokasi, Jam Buka & Link Google Maps -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div class="space-y-3">
+                        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Kunjungi Kami • アクセス</span>
+                        <h2 class="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-charcoal">
+                            Lokasi & Jam Operasional
+                        </h2>
+                        <p class="text-sm sm:text-base text-charcoal-muted leading-relaxed">
+                            Kami menantikan kehadiran Anda di SHINKA Salon. Untuk kenyamanan maksimal dan menghindari waktu tunggu, kami menyarankan melakukan reservasi terlebih dahulu.
+                        </p>
+                    </div>
+
+                    <!-- Kartu Detail Alamat & Jam Buka -->
+                    <div class="p-6 sm:p-8 rounded-3xl bg-marble border border-stoneLight space-y-6">
+                        
+                        <!-- Alamat -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-white border border-gold/40 flex items-center justify-center text-gold shrink-0 mt-0.5">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <h3 class="font-semibold text-base text-charcoal">SHINKA Salon (しんか)</h3>
+                                <p class="text-sm text-charcoal-muted leading-relaxed">
+                                    Akses lokasi lengkap, navigasi rute terbaik, serta ulasan pengunjung langsung melalui Google Maps resmi kami.
+                                </p>
+                                <div class="pt-1">
+                                    <a 
+                                        href="https://share.google/5ya6d0Gh4FcdFZBcS" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-gold hover:text-white text-charcoal border border-gold text-xs sm:text-sm font-medium transition-all duration-300 shadow-sm"
+                                    >
+                                        <i data-lucide="navigation" class="w-4 h-4"></i>
+                                        <span>Buka di Google Maps</span>
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="border-stoneLight">
+
+                        <!-- Jam Operasional -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-white border border-gold/40 flex items-center justify-center text-gold shrink-0 mt-0.5">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div class="w-full space-y-2">
+                                <h3 class="font-semibold text-base text-charcoal">Jam Operasional Harian</h3>
+                                <div class="space-y-1.5 text-sm">
+                                    <div class="flex justify-between text-charcoal-muted">
+                                        <span>Senin – Jumat</span>
+                                        <span class="font-medium text-charcoal">09.00 – 20.00 WITA</span>
+                                    </div>
+                                    <div class="flex justify-between text-charcoal-muted">
+                                        <span>Sabtu – Minggu</span>
+                                        <span class="font-medium text-charcoal">09.00 – 21.00 WITA</span>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-gold pt-1">
+                                    * Last order treatment 1,5 jam sebelum jam tutup.
+                                </p>
+                            </div>
+                        </div>
+
+                        <hr class="border-stoneLight">
+
+                        <!-- Kontak Langsung -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-white border border-gold/40 flex items-center justify-center text-gold shrink-0 mt-0.5">
+                                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-base text-charcoal">Layanan Reservasi & Konsultasi</h3>
+                                <p class="text-sm text-charcoal-muted mt-0.5">Respon cepat setiap hari via WhatsApp Official</p>
+                                <button onclick="openWhatsAppGeneral()" class="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:text-gold-dark transition-colors cursor-pointer">
+                                    <span>Chat Admin SHINKA Sekarang</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Formulir Reservasi Cepat Terintegrasi WhatsApp -->
+                <div class="lg:col-span-6">
+                    <div class="p-7 sm:p-10 rounded-3xl bg-marble border border-gold/40 shadow-luxury relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-gold/10 rounded-bl-full pointer-events-none"></div>
+                        
+                        <div class="space-y-2 mb-7">
+                            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Quick Booking</span>
+                            <h3 class="font-serif-display text-2xl sm:text-3xl font-semibold text-charcoal">
+                                Formulir Reservasi Instan
+                            </h3>
+                            <p class="text-xs sm:text-sm text-charcoal-muted">
+                                Isi detail kunjungan Anda di bawah ini untuk langsung terhubung ke WhatsApp dengan format pesan otomatis.
+                            </p>
+                        </div>
+
+                        <form id="quick-booking-form" class="space-y-4">
+                            <!-- Nama Lengkap -->
+                            <div>
+                                <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Nama Anda *</label>
+                                <input 
+                                    type="text" 
+                                    id="guest-name" 
+                                    required 
+                                    placeholder="Contoh: Amanda Putri"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-stoneLight text-sm text-charcoal placeholder:text-charcoal-light/70 focus:outline-none focus:border-gold transition-colors"
+                                >
+                            </div>
+
+                            <!-- Pilihan Layanan -->
+                            <div>
+                                <label for="guest-service" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Pilih Layanan Utama *</label>
+                                <select 
+                                    id="guest-service" 
+                                    required
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-stoneLight text-sm text-charcoal focus:outline-none focus:border-gold transition-colors"
+                                >
+                                    <option value="Japanese Signature Haircut & Styling">Japanese Signature Haircut & Styling</option>
+                                    <option value="Illumina Gloss Hair Coloring">Illumina Gloss Hair Coloring</option>
+                                    <option value="Airtouch / Soft Balayage">Airtouch / Soft Balayage</option>
+                                    <option value="Japanese Silk Keratin Treatment">Japanese Silk Keratin Treatment</option>
+                                    <option value="Zen Aromatherapy Head Spa">Zen Aromatherapy Head Spa</option>
+                                    <option value="Japanese Gel Nail Art & Manicure">Japanese Gel Nail Art & Manicure</option>
+                                    <option value="Konsultasi Terlebih Dahulu">Konsultasi Terlebih Dahulu</option>
+                                </select>
+                            </div>
+
+                            <!-- Tanggal & Jam Kunjungan -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="guest-date" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Tanggal Kunjungan *</label>
+                                    <input 
+                                        type="date" 
+                                        id="guest-date" 
+                                        required
+                                        class="w-full px-4 py-3 rounded-xl bg-white border border-stoneLight text-sm text-charcoal focus:outline-none focus:border-gold transition-colors"
+                                    >
+                                </div>
+                                <div>
+                                    <label for="guest-time" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Estimasi Jam *</label>
+                                    <select 
+                                        id="guest-time" 
+                                        required
+                                        class="w-full px-4 py-3 rounded-xl bg-white border border-stoneLight text-sm text-charcoal focus:outline-none focus:border-gold transition-colors"
+                                    >
+                                        <option value="10:00">10:00 (Pagi)</option>
+                                        <option value="11:30">11:30 (Siang)</option>
+                                        <option value="13:00">13:00 (Siang)</option>
+                                        <option value="15:00" selected>15:00 (Sore)</option>
+                                        <option value="17:00">17:00 (Sore)</option>
+                                        <option value="18:30">18:30 (Malam)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Catatan Tambahan -->
+                            <div>
+                                <label for="guest-notes" class="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1.5">Catatan Tambahan (Opsional)</label>
+                                <textarea 
+                                    id="guest-notes" 
+                                    rows="2" 
+                                    placeholder="Misal: Panjang rambut sebahu, ingin konsultasi warna ash brown..."
+                                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-stoneLight text-sm text-charcoal placeholder:text-charcoal-light/70 focus:outline-none focus:border-gold transition-colors"
+                                ></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button 
+                                type="submit" 
+                                class="w-full mt-2 flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-gold hover:bg-gold-dark text-white text-sm sm:text-base font-semibold tracking-wide shadow-gold-glow transition-all duration-300 cursor-pointer"
+                            >
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Kirim Reservasi ke WhatsApp</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. FOOTER MINIMALIS ELEGAN
+    ====================================================================== -->
+    <footer class="bg-marble border-t border-stoneLight pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-stoneLight/80">
+                
+                <!-- Brand Column -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full border border-gold/60 bg-white flex items-center justify-center">
+                            <span class="font-serif-display text-gold text-lg font-semibold">進</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-serif-display text-2xl font-semibold tracking-[0.18em] text-charcoal">SHINKA</span>
+                            <span class="text-xs font-medium tracking-widest text-gold">しんか</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-charcoal-muted leading-relaxed max-w-sm">
+                        Sanctuary perawatan rambut dan kecantikan berkonsep modern minimalis Jepang. Menghadirkan harmoni ketenangan, presisi, dan kemewahan hangat.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://share.google/5ya6d0Gh4FcdFZBcS" target="_blank" rel="noopener noreferrer" aria-label="Google Maps SHINKA Salon" class="w-10 h-10 rounded-full bg-white border border-stoneLight hover:border-gold hover:text-gold flex items-center justify-center text-charcoal transition-colors">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        </a>
+                        <button onclick="openWhatsAppGeneral()" aria-label="WhatsApp SHINKA Salon" class="w-10 h-10 rounded-full bg-white border border-stoneLight hover:border-gold hover:text-gold flex items-center justify-center text-charcoal transition-colors cursor-pointer">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        </button>
+                        <a href="#galeri" aria-label="Instagram SHINKA Salon" class="w-10 h-10 rounded-full bg-white border border-stoneLight hover:border-gold hover:text-gold flex items-center justify-center text-charcoal transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigasi Cepat -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal">Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm text-charcoal-muted">
+                        <li><a href="#beranda" class="hover:text-gold transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-gold transition-colors">Filosofi Shinka</a></li>
+                        <li><a href="#layanan" class="hover:text-gold transition-colors">Layanan & Harga</a></li>
+                        <li><a href="#galeri" class="hover:text-gold transition-colors">Galeri Portofolio</a></li>
+                        <li><a href="#testimoni" class="hover:text-gold transition-colors">Testimoni Pelanggan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Layanan Populer -->
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-charcoal">Perawatan Unggulan</h4>
+                    <ul class="space-y-2.5 text-sm text-charcoal-muted">
+                        <li><a href="#layanan" class="hover:text-gold transition-colors">Japanese Precision Haircut</a></li>
+                        <li><a href="#layanan" class="hover:text-gold transition-colors">Illumina Gloss Coloring</a></li>
+                        <li><a href="#layanan" class="hover:text-gold transition-colors">Japanese Silk Keratin Smooth</a></li>
+                        <li><a href="#layanan" class="hover:text-gold transition-colors">Zen Aromatherapy Head Spa</a></li>
+                        <li><a href="#layanan" class="hover:text-gold transition-colors">Japanese Minimalist Nail Art</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-charcoal-light">
+                <p>&copy; <span id="current-year">2026</span> SHINKA Salon (SHINKA しんか). Hak Cipta Dilindungi.</p>
+                <p class="tracking-wider">Japanese-Inspired Luxury Beauty Sanctuary</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         9. FLOATING WHATSAPP BUTTON (POJOK KANAN BAWAH)
+    ====================================================================== -->
+    <button 
+        onclick="openWhatsAppGeneral()" 
+        aria-label="Reservasi via WhatsApp"
+        class="fixed bottom-6 right-6 z-40 group flex items-center gap-3 bg-gold hover:bg-gold-dark text-white pl-4 pr-5 py-3.5 rounded-full shadow-gold-glow animate-gold-pulse transition-all duration-300 cursor-pointer"
+    >
+        <i data-lucide="message-circle" class="w-6 h-6 fill-white/15"></i>
+        <span class="text-xs sm:text-sm font-semibold tracking-wide">Reservasi WA</span>
+    </button>
+
+    <!-- =====================================================================
+         10. LIGHTBOX MODAL UNTUK GALERI FOTO
+    ====================================================================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-charcoal/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8" onclick="closeLightbox(event)">
+        <div class="relative max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-gold/40" onclick="event.stopPropagation()">
+            <!-- Tombol Tutup -->
+            <button onclick="closeLightbox()" aria-label="Tutup Galeri" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-gold hover:text-white text-charcoal flex items-center justify-center shadow-md transition-colors cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-8 bg-marble aspect-[4/3] md:aspect-auto md:h-[520px]">
+                    <img id="lightbox-img" src="" alt="Preview Galeri SHINKA" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-4 p-6 sm:p-8 flex flex-col justify-between bg-white">
+                    <div class="space-y-3">
+                        <span id="lightbox-category" class="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">Kategori</span>
+                        <h3 id="lightbox-title" class="font-serif-display text-2xl sm:text-3xl font-semibold text-charcoal leading-tight">Judul Karya</h3>
+                        <p id="lightbox-desc" class="text-sm text-charcoal-muted leading-relaxed">Deskripsi detail perawatan dan hasil gaya rambut.</p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-stoneLight space-y-3">
+                        <button id="lightbox-book-btn" class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gold hover:bg-gold-dark text-white text-xs sm:text-sm font-semibold shadow-gold-glow transition-all cursor-pointer">
+                            <i data-lucide="calendar" class="w-4 h-4"></i>
+                            <span>Reservasi Gaya Ini</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         11. JAVASCRIPT LOGIC (SERVICES FILTER, LIGHTBOX, MOBILE MENU, WA GENERATOR)
+    ====================================================================== -->
+    <script>
+        // Nomor WhatsApp Resmi SHINKA Salon (Silakan sesuaikan jika ada nomor baru)
+        const SALON_WHATSAPP_NUMBER = "6281234567890";
+
+        // Data Layanan Lengkap SHINKA Salon
+        const servicesData = [
+            {
+                id: 1,
+                category: "haircut",
+                categoryLabel: "Haircut & Styling",
+                name: "Japanese Signature Haircut",
+                duration: "60 Menit",
+                price: "Rp 250.000",
+                popular: true,
+                description: "Potongan presisi teknik Jepang yang disesuaikan bentuk wajah, termasuk pencucian relaksasi dan blow styling elegan."
+            },
+            {
+                id: 2,
+                category: "haircut",
+                categoryLabel: "Haircut & Styling",
+                name: "Zen Wash & Korean/Japanese Blow",
+                duration: "45 Menit",
+                price: "Rp 160.000",
+                popular: false,
+                description: "Pencucian rambut dengan sampo botani lembut, pijat akupresur ringan, dan penataan ikal alami (soft wave blow)."
+            },
+            {
+                id: 3,
+                category: "coloring",
+                categoryLabel: "Hair Coloring",
+                name: "Illumina Gloss Hair Coloring",
+                duration: "120 Menit",
+                price: "Mulai Rp 650.000",
+                popular: true,
+                description: "Pewarnaan rambut premium berteknologi Jepang dengan kilau transparan lembut dan formula minim kerusakan kutikula."
+            },
+            {
+                id: 4,
+                category: "coloring",
+                categoryLabel: "Hair Coloring",
+                name: "Airtouch / Soft Milk Tea Balayage",
+                duration: "180 Menit",
+                price: "Mulai Rp 1.250.000",
+                popular: false,
+                description: "Gradasi warna natural tanpa garis tegas yang membaur halus saat rambut tumbuh, dilengkapi pelindung ikatan rambut."
+            },
+            {
+                id: 5,
+                category: "treatment",
+                categoryLabel: "Hair Treatment / Keratin",
+                name: "Japanese Silk Keratin Smooth",
+                duration: "150 Menit",
+                price: "Mulai Rp 850.000",
+                popular: true,
+                description: "Terapi keratin halus untuk menjinakkan rambut mengembang & kusut agar jatuh lurus alami, lembut, dan berkilau sehat."
+            },
+            {
+                id: 6,
+                category: "treatment",
+                categoryLabel: "Hair Treatment / Keratin",
+                name: "Zen Aromatherapy Head Spa",
+                duration: "75 Menit",
+                price: "Rp 380.000",
+                popular: false,
+                description: "Detoksifikasi kulit kepala mendalam dengan uap hangat, masker nutrisi akar rambut, dan pijat relaksasi bahu."
+            },
+            {
+                id: 7,
+                category: "nailbeauty",
+                categoryLabel: "Nail & Beauty Care",
+                name: "Japanese Gel Nail Art & Manicure",
+                duration: "90 Menit",
+                price: "Mulai Rp 280.000",
+                popular: true,
+                description: "Perawatan kutikula higienis dengan aplikasi gel polish Jepang bernuansa nude minimalis, pearl, dan aksen emas halus."
+            },
+            {
+                id: 8,
+                category: "nailbeauty",
+                categoryLabel: "Nail & Beauty Care",
+                name: "Spa Pedicure & Foot Reflexology",
+                duration: "75 Menit",
+                price: "Rp 260.000",
+                popular: false,
+                description: "Perawatan kelembutan kulit kaki dengan garam mineral, scrub organik, serta pijat refleksi yang menyegarkan."
+            },
+            {
+                id: 9,
+                category: "nailbeauty",
+                categoryLabel: "Nail & Beauty Care",
+                name: "Natural Keratin Lash Lift & Tint",
+                duration: "60 Menit",
+                price: "Rp 290.000",
+                popular: false,
+                description: "Melentikkan bulu mata alami secara elegan dengan serum keratin menutrisi agar mata tampak lebih segar."
+            }
+        ];
+
+        // Data Galeri untuk Lightbox
+        const galleryData = [
+            {
+                img: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=85",
+                category: "Signature Coloring & Cut",
+                title: "Silky Milk Tea Ash & Soft Layer",
+                desc: "Perpaduan teknik pewarnaan Illumina ash brown dengan potongan layer ringan khas Jepang yang memberikan volume alami dan kilau sehat.",
+                serviceName: "Illumina Gloss Hair Coloring"
+            },
+            {
+                img: "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1200&q=85",
+                category: "Interior Sanctuary",
+                title: "Minimalist Marble Mirror Lounge",
+                desc: "Suasana ruang penataan utama di SHINKA Salon dengan pencahayaan hangat champagne gold yang dirancang untuk kenyamanan dan ketenangan.",
+                serviceName: "Japanese Signature Haircut"
+            },
+            {
+                img: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=85",
+                category: "Hair Treatment",
+                title: "Japanese Glass Hair Keratin",
+                desc: "Hasil akhir perawatan Japanese Silk Keratin yang mengembalikan kelembapan alami kutikula rambut tanpa membuatnya terasa berat.",
+                serviceName: "Japanese Silk Keratin Smooth"
+            },
+            {
+                img: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=85",
+                category: "Nail & Beauty Care",
+                title: "Japanese Nude & Champagne Foil Nail Art",
+                desc: "Desain nail art minimalis Jepang menggunakan gel polish berkualitas tinggi dengan sentuhan foil emas yang anggun dan tahan lama.",
+                serviceName: "Japanese Gel Nail Art & Manicure"
+            }
+        ];
+
+        // Render Kartu Layanan Berdasarkan Kategori
+        function renderServices(filterCategory = 'all') {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = '';
+
+            const filtered = filterCategory === 'all' 
+                ? servicesData 
+                : servicesData.filter(item => item.category === filterCategory);
+
+            filtered.forEach(service => {
+                const badgeHTML = service.popular 
+                    ? `<span class="px-3 py-1 rounded-full bg-gold-soft text-gold-dark text-[11px] font-semibold tracking-wide border border-gold/30">Favorit</span>` 
+                    : '';
+
+                const card = document.createElement('div');
+                card.className = "service-card p-6 sm:p-7 rounded-3xl bg-white border border-stoneLight flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-semibold uppercase tracking-widest text-charcoal-light">${service.categoryLabel}</span>
+                            ${badgeHTML}
+                        </div>
+                        <h3 class="font-serif-display text-2xl font-semibold text-charcoal leading-snug">
+                            ${service.name}
+                        </h3>
+                        <div class="flex items-center gap-3 mt-2 text-xs text-charcoal-muted">
+                            <span class="inline-flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-gold"></i>
+                                ${service.duration}
+                            </span>
+                            <span>•</span>
+                            <span class="font-semibold text-gold-dark text-sm">${service.price}</span>
+                        </div>
+                        <p class="text-sm text-charcoal-muted leading-relaxed mt-4">
+                            ${service.description}
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-stoneLight/70">
+                        <button 
+                            onclick="bookSpecificService('${service.name.replace(/'/g, "\\'")}', '${service.price}')" 
+                            class="w-full py-3 px-4 rounded-full bg-marble hover:bg-gold text-charcoal hover:text-white border border-stoneLight hover:border-gold text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
+                        >
+                            <span>Booking Layanan Ini</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Re-inisialisasi ikon Lucide untuk elemen baru
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // Event Listener untuk Tab Kategori Layanan
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-charcoal', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-charcoal', 'border', 'border-stoneLight');
+                });
+
+                this.classList.add('active', 'bg-charcoal', 'text-white', 'shadow-sm');
+                this.classList.remove('bg-white', 'text-charcoal', 'border', 'border-stoneLight');
+
+                const category = this.getAttribute('data-category');
+                renderServices(category);
+            });
+        });
+
+        // Fungsi Generator Link WhatsApp Umum
+        function openWhatsAppGeneral() {
+            const message = "Halo SHINKA Salon (しんか) ✨, saya ingin bertanya mengenai ketersediaan jadwal dan melakukan reservasi perawatan. Terima kasih!";
+            const url = `https://wa.me/${SALON_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Fungsi Generator Link WhatsApp per Layanan Spesifik
+        function bookSpecificService(serviceName, price) {
+            const message = `Halo SHINKA Salon (しんか) ✨,\n\nSaya tertarik untuk reservasi layanan berikut:\n• *Layanan:* ${serviceName}\n• *Estimasi Harga:* ${price}\n\nMohon info jadwal yang tersedia ya. Terima kasih!`;
+            const url = `https://wa.me/${SALON_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Handler Form Reservasi Cepat di Section Lokasi
+        document.getElementById('quick-booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('guest-name').value.trim();
+            const service = document.getElementById('guest-service').value;
+            const date = document.getElementById('guest-date').value;
+            const time = document.getElementById('guest-time').value;
+            const notes = document.getElementById('guest-notes').value.trim();
+
+            let message = `Halo SHINKA Salon (しんか) ✨,\nSaya ingin melakukan reservasi kunjungan dengan detail:\n\n`;
+            message += `• *Nama:* ${name}\n`;
+            message += `• *Layanan:* ${service}\n`;
+            message += `• *Tanggal:* ${date}\n`;
+            message += `• *Jam:* ${time} WITA\n`;
+            if (notes) {
+                message += `• *Catatan:* ${notes}\n`;
+            }
+            message += `\nMohon konfirmasi ketersediaan slotnya. Terima kasih!`;
+
+            const url = `https://wa.me/${SALON_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        // Lightbox Modal Controls
+        function openLightbox(index) {
+            const item = galleryData[index];
+            if (!item) return;
+
+            document.getElementById('lightbox-img').src = item.img;
+            document.getElementById('lightbox-category').textContent = item.category;
+            document.getElementById('lightbox-title').textContent = item.title;
+            document.getElementById('lightbox-desc').textContent = item.desc;
+
+            const bookBtn = document.getElementById('lightbox-book-btn');
+            bookBtn.onclick = () => bookSpecificService(item.serviceName, "Sesuai Konsultasi");
+
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Tutup lightbox dengan tombol Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIconOpen.classList.add('hidden');
+                menuIconClose.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            }
+        });
+
+        // Tutup menu mobile otomatis saat link diklik
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            });
+        });
+
+        // Inisialisasi Awal Saat Halaman Dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render semua layanan awal
+            renderServices('all');
+
+            // Set tanggal default besok pada form reservasi cepat
+            const dateInput = document.getElementById('guest-date');
+            if (dateInput) {
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                const formatted = tomorrow.toISOString().split('T')[0];
+                dateInput.value = formatted;
+                dateInput.min = new Date().toISOString().split('T')[0];
+            }
+
+            // Set tahun copyright
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Render ikon Lucide
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
